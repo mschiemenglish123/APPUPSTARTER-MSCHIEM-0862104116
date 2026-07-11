@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everybody Up Starter - Nâng Cấp Siêu Trí Tuệ</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            /* Colors */
+            --dark-blue: #1E3A8A;
+            --soft-blue: #DBEAFE;
+            --dark-yellow: #D97706;
+            --soft-yellow: #FEF3C7;
+            --dark-pink: #BE185D;
+            --soft-pink: #FCE7F3;
+            --white: #FFFFFF;
+            --text-main: #334155;
+            --bg-body: #F8FAFC;
+            --success: #10B981;
+            --error: #EF4444;
+            --card-bg: rgba(255, 255, 255, 0.95);
+
+            /* Fonts */
+            --font-title: 'Baloo 2', cursive;
+            --font-body: 'Nunito', sans-serif;
+            --font-ui: 'Quicksand', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 10% 20%, rgb(254, 243, 199) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgb(252, 231, 243) 0%, transparent 20%),
+                              radial-gradient(circle at 50% 50%, rgb(219, 234, 254) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .text-center { text-align: center; }
+        
+        .title-main {
+            font-family: var(--font-title);
+            color: var(--dark-blue);
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 0px var(--soft-blue);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-family: var(--font-title);
+            color: var(--dark-pink);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+        .btn:active { transform: translateY(1px); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .btn-primary { background-color: var(--dark-blue); color: white; }
+        .btn-secondary { background-color: var(--dark-yellow); color: white; }
+        .btn-accent { background-color: var(--dark-pink); color: white; }
+        .btn-success { background-color: var(--success); color: white; }
+        .btn-outline { background-color: transparent; border: 2px solid var(--dark-blue); color: var(--dark-blue); }
+        .btn-outline:hover { background-color: var(--soft-blue); }
+        
+        .btn-icon-small { padding: 8px 16px; font-size: 1rem; border-radius: 15px; }
+        .btn-massive {
+            font-size: 1.8rem; padding: 20px 40px; border-radius: 30px;
+            background: linear-gradient(135deg, var(--dark-pink), #e11d48);
+            color: white; animation: pulse 2s infinite;
+        }
+
+        .card {
+            background: var(--card-bg); border-radius: 24px; padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 3px solid transparent;
+            transition: all 0.3s ease; display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-color: var(--soft-blue); }
+        
+        .grid-home { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 30px; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        
+        .emoji-huge { font-size: 5rem; margin-bottom: 15px; line-height: 1; }
+        .emoji-large { font-size: 4rem; margin-bottom: 10px; line-height: 1; }
+        .emoji-med { font-size: 2.5rem; line-height: 1; }
+
+        .text-en { font-family: var(--font-title); font-size: 2rem; color: var(--dark-blue); margin-bottom: 5px; line-height: 1.1; }
+        .text-vi { font-family: var(--font-body); font-size: 1.2rem; color: #64748B; margin-bottom: 15px; }
+
+        .top-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 30px 0; flex-wrap: wrap; gap: 10px; }
+        .section-title { font-family: var(--font-title); color: var(--dark-yellow); font-size: 2.5rem; margin: 20px 0; border-bottom: 3px dashed var(--soft-yellow); display: inline-block; }
+
+        .feedback-toast { margin-top: 10px; padding: 8px 15px; border-radius: 12px; font-weight: bold; animation: popIn 0.3s ease-out; width: 100%; text-align: center; }
+        .toast-success { background-color: var(--soft-pink); color: var(--dark-pink); }
+        .toast-error { background-color: #FEE2E2; color: var(--error); }
+
+        /* Progress Bar */
+        .progress-bar-container { width: 100%; height: 20px; background-color: #E2E8F0; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+        .progress-bar { height: 100%; background-color: var(--dark-blue); transition: width 0.3s ease; }
+
+        /* --- MINDMAP CSS --- */
+        .mindmap-container { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 20px 0; }
+        .mindmap-root { background: var(--dark-blue); color: white; padding: 20px 40px; border-radius: 30px; font-size: 2rem; font-family: var(--font-title); box-shadow: 0 10px 20px rgba(0,0,0,0.2); z-index: 2; position: relative; text-align: center; }
+        .mindmap-root::after { content: ''; position: absolute; bottom: -40px; left: 50%; width: 4px; height: 40px; background: var(--dark-yellow); transform: translateX(-50%); }
+        .mindmap-branches { display: flex; gap: 40px; width: 100%; justify-content: center; flex-wrap: wrap; position: relative; border-top: 4px solid var(--dark-yellow); padding-top: 40px; }
+        .mindmap-branch { display: flex; flex-direction: column; align-items: center; gap: 20px; position: relative; flex: 1; min-width: 300px; }
+        .mindmap-branch::before { content: ''; position: absolute; top: -44px; left: 50%; width: 4px; height: 40px; background: var(--dark-yellow); transform: translateX(-50%); }
+        .mindmap-title { font-family: var(--font-title); font-size: 1.8rem; color: var(--dark-pink); background: var(--soft-pink); padding: 5px 20px; border-radius: 20px; text-align: center; }
+        .mindmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; }
+        .mindmap-item { background: white; border: 2px solid var(--soft-blue); border-radius: 15px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+        /* --- GAMES CSS --- */
+        /* Game 1: Memory */
+        .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; max-width: 600px; margin: 0 auto; }
+        .memory-card { aspect-ratio: 1; perspective: 1000px; cursor: pointer; }
+        .memory-card-inner { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
+        .memory-card.flipped .memory-card-inner, .memory-card.matched .memory-card-inner { transform: rotateY(180deg); }
+        .memory-card-front, .memory-card-back { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .memory-card-front { background: linear-gradient(135deg, var(--soft-blue), var(--dark-blue)); color: white; font-family: var(--font-title); }
+        .memory-card-back { background: white; border: 3px solid var(--soft-blue); transform: rotateY(180deg); font-family: var(--font-body); font-weight: bold; }
+        .memory-card.matched .memory-card-back { background-color: var(--soft-pink); border-color: var(--dark-pink); }
+        
+        /* Game 2: Scramble */
+        .scramble-slots { display: flex; gap: 10px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+        .scramble-slot { width: 50px; height: 60px; border-bottom: 4px solid var(--dark-blue); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-family: var(--font-title); color: var(--dark-pink); font-weight: bold; background: white; border-radius: 8px 8px 0 0; cursor: pointer; }
+        .scramble-letters { display: flex; gap: 10px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+        .scramble-letter { width: 50px; height: 60px; background: var(--dark-yellow); color: white; font-size: 2rem; font-family: var(--font-title); display: flex; align-items: center; justify-content: center; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 0 #b45309; transition: all 0.1s; }
+        .scramble-letter:active { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
+        .scramble-letter.used { visibility: hidden; }
+
+        /* Game 4: Sentence */
+        .sentence-builder-zone { min-height: 80px; border: 3px dashed var(--soft-blue); border-radius: 15px; padding: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; margin-bottom: 20px; background: rgba(255,255,255,0.5); }
+        .word-block { background: var(--white); border: 2px solid var(--dark-blue); color: var(--dark-blue); padding: 10px 20px; border-radius: 12px; font-size: 1.5rem; font-family: var(--font-ui); font-weight: bold; cursor: pointer; box-shadow: 0 3px 0 var(--dark-blue); transition: all 0.1s; }
+        .word-block:active { transform: translateY(3px); box-shadow: none; }
+
+        /* Animations */
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .shake { animation: shake 0.3s ease-in-out; }
+
+        @media (max-width: 768px) {
+            .title-main { font-size: 2.2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .memory-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .memory-card-front, .memory-card-back { font-size: 1.2rem; }
+            .scramble-slot, .scramble-letter { width: 40px; height: 50px; font-size: 1.5rem; }
+            .mindmap-branches { flex-direction: column; border-top: none; }
+            .mindmap-branch::before { display: none; }
+            .mindmap-root::after { display: none; }
+            .word-block { font-size: 1.2rem; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // ==========================================
+        // 1. DATA DEFINITION (Nâng cấp thêm Sightwords)
+        // ==========================================
+        const unitsData = [
+            {
+                id: 1, title: "Art Class", icon: "🎨",
+                sightwords: ["I", "have", "a", "what", "do", "you"],
+                vocab: [
+                    { word: "paper", meaning: "giấy", image: "📄" }, { word: "glue", meaning: "keo dán", image: "🧴" },
+                    { word: "scissors", meaning: "kéo", image: "✂️" }, { word: "paint", meaning: "màu vẽ", image: "🎨" },
+                    { word: "pencil", meaning: "bút chì", image: "✏️" }, { word: "pen", meaning: "bút mực", image: "🖊️" },
+                    { word: "crayon", meaning: "bút sáp màu", image: "🖍️" }, { word: "marker", meaning: "bút lông", image: "🖍️" }
+                ],
+                sentences: [
+                    { text: "I have paper.", meaning: "Em có giấy.", image: "👧📄" },
+                    { text: "What do you have?", meaning: "Bạn có cái gì?", image: "❓👦" },
+                    { text: "I have a pencil.", meaning: "Em có một chiếc bút chì.", image: "👧✏️" }
+                ]
+            },
+            {
+                id: 2, title: "Let’s Play", icon: "🧸",
+                sightwords: ["it", "is", "a", "what"],
+                vocab: [
+                    { word: "balloon", meaning: "bóng bay", image: "🎈" }, { word: "ball", meaning: "quả bóng", image: "⚽" },
+                    { word: "doll", meaning: "búp bê", image: "🧸" }, { word: "yo-yo", meaning: "con quay yo-yo", image: "🪀" },
+                    { word: "train", meaning: "tàu hỏa", image: "🚂" }, { word: "boat", meaning: "thuyền", image: "⛵" },
+                    { word: "jet", meaning: "máy bay", image: "✈️" }, { word: "car", meaning: "ô tô", image: "🚗" }
+                ],
+                sentences: [
+                    { text: "What is it?", meaning: "Nó là cái gì?", image: "❓" },
+                    { text: "It’s a train.", meaning: "Đó là một đoàn tàu.", image: "🚂" },
+                    { text: "It’s a balloon.", meaning: "Đó là một quả bóng bay.", image: "🎈" }
+                ]
+            },
+            {
+                id: 3, title: "Many Colors", icon: "🌈",
+                sightwords: ["color", "is", "it", "a"],
+                vocab: [
+                    { word: "red", meaning: "đỏ", image: "🔴" }, { word: "blue", meaning: "xanh dương", image: "🔵" },
+                    { word: "yellow", meaning: "vàng", image: "🟡" }, { word: "green", meaning: "xanh lá", image: "🟢" },
+                    { word: "orange", meaning: "cam", image: "🟠" }, { word: "purple", meaning: "tím", image: "🟣" },
+                    { word: "pink", meaning: "hồng", image: "🌸" }, { word: "black", meaning: "đen", image: "⚫" },
+                    { word: "white", meaning: "trắng", image: "⚪" }, { word: "brown", meaning: "nâu", image: "🟤" }
+                ],
+                sentences: [
+                    { text: "What color is it?", meaning: "Nó màu gì?", image: "🌈" },
+                    { text: "It is red.", meaning: "Nó màu đỏ.", image: "🔴" },
+                    { text: "It is a blue ball.", meaning: "Đó là một quả bóng xanh.", image: "🔵⚽" }
+                ]
+            },
+            {
+                id: 4, title: "Counting", icon: "🔢",
+                sightwords: ["how", "many", "balls"],
+                vocab: [
+                    { word: "one", meaning: "một", image: "1️⃣" }, { word: "two", meaning: "hai", image: "2️⃣" },
+                    { word: "three", meaning: "ba", image: "3️⃣" }, { word: "four", meaning: "bốn", image: "4️⃣" },
+                    { word: "five", meaning: "năm", image: "5️⃣" }, { word: "six", meaning: "sáu", image: "6️⃣" },
+                    { word: "seven", meaning: "bảy", image: "7️⃣" }, { word: "eight", meaning: "tám", image: "8️⃣" },
+                    { word: "nine", meaning: "chín", image: "9️⃣" }, { word: "ten", meaning: "mười", image: "🔟" }
+                ],
+                sentences: [
+                    { text: "How many?", meaning: "Có bao nhiêu?", image: "❓" },
+                    { text: "Three balls.", meaning: "Ba quả bóng.", image: "⚽⚽⚽" }
+                ]
+            },
+            {
+                id: 5, title: "Animals", icon: "🐶",
+                sightwords: ["is", "it", "yes", "no", "a"],
+                vocab: [
+                    { word: "dog", meaning: "con chó", image: "🐶" }, { word: "cat", meaning: "con mèo", image: "🐱" },
+                    { word: "bird", meaning: "con chim", image: "🐦" }, { word: "fish", meaning: "con cá", image: "🐟" },
+                    { word: "rabbit", meaning: "con thỏ", image: "🐰" }, { word: "turtle", meaning: "con rùa", image: "🐢" },
+                    { word: "duck", meaning: "con vịt", image: "🦆" }, { word: "frog", meaning: "con ếch", image: "🐸" }
+                ],
+                sentences: [
+                    { text: "It is a dog.", meaning: "Đó là một con chó.", image: "🐶" },
+                    { text: "Is it a cat?", meaning: "Đó có phải là con mèo không?", image: "🐱" },
+                    { text: "Yes, it is.", meaning: "Đúng vậy.", image: "✅" },
+                    { text: "No, it is not.", meaning: "Không phải.", image: "❌" }
+                ]
+            },
+            {
+                id: 6, title: "Lunch", icon: "🍕",
+                sightwords: ["I", "like", "do", "you", "yes", "no"],
+                vocab: [
+                    { word: "sandwich", meaning: "bánh mì kẹp", image: "🥪" }, { word: "pizza", meaning: "pizza", image: "🍕" },
+                    { word: "rice", meaning: "cơm", image: "🍚" }, { word: "chicken", meaning: "thịt gà", image: "🍗" },
+                    { word: "egg", meaning: "quả trứng", image: "🥚" }, { word: "apple", meaning: "quả táo", image: "🍎" },
+                    { word: "banana", meaning: "chuối", image: "🍌" }, { word: "milk", meaning: "sữa", image: "🥛" },
+                    { word: "juice", meaning: "nước ép", image: "🧃" }, { word: "water", meaning: "nước lọc", image: "💧" }
+                ],
+                sentences: [
+                    { text: "I like pizza.", meaning: "Em thích pizza.", image: "🍕" },
+                    { text: "Do you like milk?", meaning: "Bạn có thích sữa không?", image: "🥛" },
+                    { text: "Yes, I do.", meaning: "Có, mình thích.", image: "✅" },
+                    { text: "No, I do not.", meaning: "Không, mình không thích.", image: "❌" }
+                ]
+            },
+            {
+                id: 7, title: "Things to Do", icon: "🏃",
+                sightwords: ["can", "you", "I", "yes", "no"],
+                vocab: [
+                    { word: "run", meaning: "chạy", image: "🏃" }, { word: "jump", meaning: "nhảy", image: "🤸" },
+                    { word: "swim", meaning: "bơi", image: "🏊" }, { word: "dance", meaning: "nhảy múa", image: "💃" },
+                    { word: "sing", meaning: "hát", image: "🎤" }, { word: "read", meaning: "đọc", image: "📖" },
+                    { word: "write", meaning: "viết", image: "✍️" }, { word: "draw", meaning: "vẽ", image: "🎨" }
+                ],
+                sentences: [
+                    { text: "I can run.", meaning: "Em có thể chạy.", image: "🏃" },
+                    { text: "Can you swim?", meaning: "Bạn có biết bơi không?", image: "🏊" },
+                    { text: "Yes, I can.", meaning: "Có, mình có thể.", image: "✅" },
+                    { text: "No, I can not.", meaning: "Không, mình không thể.", image: "❌" }
+                ]
+            },
+            {
+                id: 8, title: "My Body", icon: "👀",
+                sightwords: ["this", "is", "my", "these", "are", "touch", "your"],
+                vocab: [
+                    { word: "head", meaning: "đầu", image: "🙂" }, { word: "eyes", meaning: "mắt", image: "👀" },
+                    { word: "ears", meaning: "tai", image: "👂" }, { word: "nose", meaning: "mũi", image: "👃" },
+                    { word: "mouth", meaning: "miệng", image: "👄" }, { word: "hands", meaning: "bàn tay", image: "🖐️" },
+                    { word: "arms", meaning: "cánh tay", image: "💪" }, { word: "legs", meaning: "chân", image: "🦵" },
+                    { word: "feet", meaning: "bàn chân", image: "🦶" }
+                ],
+                sentences: [
+                    { text: "This is my head.", meaning: "Đây là đầu của em.", image: "🙂" },
+                    { text: "These are my eyes.", meaning: "Đây là đôi mắt của em.", image: "👀" },
+                    { text: "Touch your nose.", meaning: "Hãy chạm vào mũi của bạn.", image: "👃" }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. HELPER FUNCTIONS
+        // ==========================================
+        const speakText = (text) => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9; 
+                const voices = window.speechSynthesis.getVoices();
+                const usVoice = voices.find(voice => voice.lang === 'en-US' && (voice.name.includes('Google') || voice.name.includes('US') || voice.name.includes('American'))) || voices.find(voice => voice.lang.startsWith('en-US'));
+                if (usVoice) utterance.voice = usVoice;
+                window.speechSynthesis.speak(utterance);
+            }
+        };
+
+        const shuffleArray = (array) => [...array].sort(() => Math.random() - 0.5);
+
+        // ==========================================
+        // 3. SHARED COMPONENTS
+        // ==========================================
+        const { useState, useEffect, useRef } = React;
+
+        const AudioControls = ({ textToRead, hideCheck, onTranscript }) => {
+            const [recordingState, setRecordingState] = useState('idle');
+            const [feedback, setFeedback] = useState(null);
+            const [transcript, setTranscript] = useState('');
+            const recognitionRef = useRef(null);
+            const onTranscriptRef = useRef(onTranscript);
+
+            useEffect(() => { onTranscriptRef.current = onTranscript; }, [onTranscript]);
+
+            useEffect(() => {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (SpeechRecognition) {
+                    recognitionRef.current = new SpeechRecognition();
+                    recognitionRef.current.continuous = false;
+                    recognitionRef.current.interimResults = false;
+                    recognitionRef.current.lang = 'en-US';
+
+                    recognitionRef.current.onresult = (event) => {
+                        const currentTranscript = event.results[0][0].transcript;
+                        setTranscript(currentTranscript);
+                        setRecordingState('recorded');
+                        if (onTranscriptRef.current) onTranscriptRef.current(currentTranscript);
+                        setFeedback({ type: 'success', text: 'Đã nghe xong! Bấm Check để kiểm tra nhé. 🎤' });
+                    };
+                    recognitionRef.current.onerror = () => {
+                        setRecordingState('idle');
+                        setFeedback({ type: 'error', text: 'Không nghe được hoặc chưa cấp quyền Mic! ❌' });
+                    };
+                    recognitionRef.current.onend = () => {
+                        setRecordingState(prev => prev === 'recording' ? 'idle' : prev);
+                    };
+                }
+            }, []);
+
+            const handleListen = () => speakText(textToRead);
+            const handleRecord = () => {
+                if (!recognitionRef.current) { setFeedback({ type: 'error', text: 'Trình duyệt không hỗ trợ. Hãy dùng Google Chrome! 🌐' }); return; }
+                if (recordingState === 'recording') { recognitionRef.current.stop(); setRecordingState('idle'); } 
+                else {
+                    setTranscript(''); if (onTranscriptRef.current) onTranscriptRef.current('');
+                    try { recognitionRef.current.start(); setRecordingState('recording'); setFeedback({ type: 'success', text: 'Đang nghe... Đọc to nhé! 🔴' }); } 
+                    catch (e) { setRecordingState('idle'); setFeedback({ type: 'error', text: 'Có lỗi khi bật Microphone.' }); }
+                }
+            };
+            const handleCheckInternal = () => {
+                if (recordingState === 'recording') return setFeedback({ type: 'error', text: 'Đang ghi âm, đợi chút nhé! 🎙️' });
+                if (!transcript) return setFeedback({ type: 'error', text: 'Chưa ghi âm! Bấm Record nhé. 🎙️' });
+
+                const cleanExpected = textToRead.toLowerCase().replace(/[^\w\s]/gi, '');
+                const cleanActual = transcript.toLowerCase().replace(/[^\w\s]/gi, '');
+                if (cleanExpected === cleanActual) {
+                    setFeedback({ type: 'success', text: 'Chính xác! Phát âm rất tốt! 🏆✨' });
+                } else {
+                    setFeedback({ type: 'error', text: `Chưa chuẩn! Máy nghe thành: "${transcript}". Thử lại nhé! 🎧` });
+                }
+            };
+
+            return (
+                <div className="audio-controls">
+                    <button className="btn btn-primary btn-icon-small" onClick={handleListen}>🔊 Listen</button>
+                    <button className={`btn btn-icon-small ${recordingState === 'recording' ? 'btn-error recording-glow' : 'btn-accent'}`} onClick={handleRecord} style={recordingState === 'recording' ? {backgroundColor: '#EF4444'} : {}}>
+                        {recordingState === 'recording' ? '⏹ Stop' : '🎙️ Record'}
+                    </button>
+                    {!hideCheck && <button className="btn btn-success btn-icon-small" onClick={handleCheckInternal}>✅ Check</button>}
+                    {feedback && <div className={`feedback-toast ${feedback.type === 'error' ? 'toast-error' : 'toast-success'}`}>{feedback.text}</div>}
+                </div>
+            );
+        };
+
+        // ==========================================
+        // 4. MAIN VIEWS
+        // ==========================================
+        const HomePage = ({ onSelectUnit }) => (
+            <div className="container text-center">
+                <h1 className="title-main">Everybody Up Starter</h1>
+                <p className="subtitle">Học Tiếng Anh Siêu Trí Tuệ! 🚀</p>
+                <div className="grid-home">
+                    {unitsData.map(unit => (
+                        <div key={unit.id} className="card" style={{cursor: 'pointer'}} onClick={() => onSelectUnit('dashboard', unit.id)}>
+                            <div className="emoji-huge">{unit.icon}</div>
+                            <h2 className="text-en">Unit {unit.id}</h2>
+                            <h3 className="text-en" style={{fontSize: '1.5rem'}}>{unit.title}</h3>
+                            <button className="btn btn-massive" style={{marginTop: '15px', fontSize: '1.2rem', padding: '10px 20px'}}>Vào Bài Học 👉</button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        );
+
+        const UnitDashboard = ({ unitId, onBack, onNavigate }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Trang Chủ</button>
+                        <h2 className="title-main" style={{fontSize: '2rem', margin: 0}}>Unit {unit.id}: {unit.title}</h2>
+                        <div style={{width: '100px'}}></div> {/* Spacer */}
+                    </div>
+                    
+                    <div className="grid-cards" style={{marginTop: '30px', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))'}}>
+                        <div className="card" onClick={() => onNavigate('review')} style={{cursor: 'pointer', background: 'var(--soft-blue)'}}>
+                            <div className="emoji-large">📖</div><h3 className="text-en">Review</h3><p>Ôn tập Từ & Câu</p>
+                        </div>
+                        <div className="card" onClick={() => onNavigate('sightwords')} style={{cursor: 'pointer', background: 'var(--soft-pink)'}}>
+                            <div className="emoji-large">👁️</div><h3 className="text-en">Sight Words</h3><p>Đọc từ thường gặp</p>
+                        </div>
+                        <div className="card" onClick={() => onNavigate('mindmap')} style={{cursor: 'pointer', background: 'var(--soft-yellow)'}}>
+                            <div className="emoji-large">🧠</div><h3 className="text-en">Mindmap</h3><p>Bản đồ tư duy</p>
+                        </div>
+                        <div className="card" onClick={() => onNavigate('games_menu')} style={{cursor: 'pointer', background: '#D1FAE5'}}>
+                            <div className="emoji-large">🎮</div><h3 className="text-en">Games</h3><p>5 Trò chơi siêu trí tuệ</p>
+                        </div>
+                    </div>
+                    
+                    <button className="btn btn-massive" style={{marginTop: '40px'}} onClick={() => onNavigate('quiz')}>
+                        🎯 LÀM BÀI KIỂM TRA (QUIZ)
+                    </button>
+                </div>
+            );
+        };
+
+        const MindmapPage = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            return (
+                <div className="container">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="title-main" style={{fontSize: '2rem', margin: 0}}>Bản Đồ Tư Duy 🧠</h2>
+                        <div style={{width: '80px'}}></div>
+                    </div>
+                    
+                    <div className="mindmap-container">
+                        <div className="mindmap-root">
+                            {unit.icon} Unit {unit.id}: {unit.title}
+                        </div>
+                        
+                        <div className="mindmap-branches">
+                            <div className="mindmap-branch">
+                                <div className="mindmap-title">Vocabulary 📄</div>
+                                <div className="mindmap-grid">
+                                    {unit.vocab.map((v, i) => (
+                                        <div key={i} className="mindmap-item">
+                                            <div style={{fontSize: '2rem'}}>{v.image}</div>
+                                            <div style={{fontWeight: 'bold', color: 'var(--dark-blue)'}}>{v.word}</div>
+                                            <div style={{fontSize: '0.9rem', color: '#64748B'}}>{v.meaning}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            
+                            <div className="mindmap-branch">
+                                <div className="mindmap-title">Sentences 🗣️</div>
+                                <div style={{display: 'flex', flexDirection: 'column', gap: '15px', width: '100%'}}>
+                                    {unit.sentences.map((s, i) => (
+                                        <div key={i} className="mindmap-item" style={{flexDirection: 'row', gap: '15px', justifyContent: 'flex-start', padding: '15px'}}>
+                                            <div style={{fontSize: '2rem'}}>{s.image}</div>
+                                            <div style={{textAlign: 'left'}}>
+                                                <div style={{fontWeight: 'bold', color: 'var(--dark-blue)', fontSize: '1.2rem'}}>{s.text}</div>
+                                                <div style={{fontSize: '0.9rem', color: '#64748B'}}>{s.meaning}</div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const SightWordsPage = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const words = unit.sightwords || [];
+            const [currentIndex, setCurrentIndex] = useState(0);
+
+            if (words.length === 0) return <div className="container text-center">No sightwords for this unit. <button className="btn" onClick={onBack}>Back</button></div>;
+
+            const currentWord = words[currentIndex];
+
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="title-main" style={{fontSize: '2rem', margin: 0}}>Sight Words 👁️</h2>
+                        <div style={{fontWeight: 'bold'}}>{currentIndex + 1} / {words.length}</div>
+                    </div>
+
+                    <div className="card" style={{maxWidth: '500px', margin: '40px auto', padding: '50px 20px'}}>
+                        <h1 style={{fontSize: '5rem', color: 'var(--dark-blue)', fontFamily: 'var(--font-title)'}}>{currentWord}</h1>
+                        <div style={{marginTop: '30px'}}>
+                            <AudioControls key={currentWord} textToRead={currentWord} />
+                        </div>
+                    </div>
+
+                    <div style={{display: 'flex', gap: '20px', justifyContent: 'center'}}>
+                        <button className="btn btn-outline" disabled={currentIndex === 0} onClick={() => setCurrentIndex(c => c - 1)}>⬅️ Prev</button>
+                        <button className="btn btn-primary" disabled={currentIndex === words.length - 1} onClick={() => setCurrentIndex(c => c + 1)}>Next ➡️</button>
+                    </div>
+                </div>
+            );
+        };
+
+        // ==========================================
+        // 5. THE 5 GAMES
+        // ==========================================
+        const GamesMenuPage = ({ unitId, onBack, onSelectGame }) => (
+            <div className="container text-center">
+                <div className="top-nav">
+                    <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                    <h2 className="title-main" style={{fontSize: '2rem', margin: 0}}>5 Trò Chơi Siêu Trí Tuệ 🎮</h2>
+                    <div style={{width: '80px'}}></div>
+                </div>
+                
+                <div className="grid-cards" style={{marginTop: '30px'}}>
+                    <div className="card" onClick={() => onSelectGame('game_memory')} style={{cursor: 'pointer', border: '3px solid var(--dark-blue)'}}>
+                        <div className="emoji-large">🎴</div><h3 className="text-en">1. Memory Match</h3><p>Lật thẻ nhớ từ</p>
+                    </div>
+                    <div className="card" onClick={() => onSelectGame('game_scramble')} style={{cursor: 'pointer', border: '3px solid var(--dark-yellow)'}}>
+                        <div className="emoji-large">🔠</div><h3 className="text-en">2. Word Scramble</h3><p>Bậc thầy xếp chữ</p>
+                    </div>
+                    <div className="card" onClick={() => onSelectGame('game_listen')} style={{cursor: 'pointer', border: '3px solid var(--success)'}}>
+                        <div className="emoji-large">👂</div><h3 className="text-en">3. Listen & Find</h3><p>Đôi tai tinh anh</p>
+                    </div>
+                    <div className="card" onClick={() => onSelectGame('game_sentence')} style={{cursor: 'pointer', border: '3px solid var(--dark-pink)'}}>
+                        <div className="emoji-large">🧩</div><h3 className="text-en">4. Sentence Builder</h3><p>Chuyên gia ghép câu</p>
+                    </div>
+                    <div className="card" onClick={() => onSelectGame('game_missing')} style={{cursor: 'pointer', border: '3px solid #8B5CF6'}}>
+                        <div className="emoji-large">🕵️‍♂️</div><h3 className="text-en">5. Missing Letter</h3><p>Thám tử tìm chữ</p>
+                    </div>
+                </div>
+            </div>
+        );
+
+        /* GAME 1: Memory Match */
+        const GameMemory = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const [cards, setCards] = useState([]);
+            const [flippedIndices, setFlippedIndices] = useState([]);
+            const [matchedIds, setMatchedIds] = useState([]);
+            const [moves, setMoves] = useState(0);
+
+            useEffect(() => {
+                const selectedVocab = shuffleArray([...unit.vocab]).slice(0, 8);
+                let deck = [];
+                selectedVocab.forEach(v => {
+                    deck.push({ id: v.word, type: 'text', content: v.word });
+                    deck.push({ id: v.word, type: 'image', content: v.image });
+                });
+                setCards(shuffleArray(deck));
+            }, [unitId]);
+
+            const handleCardClick = (index) => {
+                if (flippedIndices.length === 2 || flippedIndices.includes(index) || matchedIds.includes(cards[index].id)) return;
+                
+                const newFlipped = [...flippedIndices, index];
+                setFlippedIndices(newFlipped);
+
+                if (newFlipped.length === 2) {
+                    setMoves(m => m + 1);
+                    const card1 = cards[newFlipped[0]];
+                    const card2 = cards[newFlipped[1]];
+                    
+                    if (card1.id === card2.id) {
+                        speakText(card1.id);
+                        setTimeout(() => {
+                            setMatchedIds([...matchedIds, card1.id]);
+                            setFlippedIndices([]);
+                        }, 500);
+                    } else {
+                        setTimeout(() => setFlippedIndices([]), 1000);
+                    }
+                }
+            };
+
+            const isWin = matchedIds.length === 8 && cards.length > 0;
+
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="text-en" style={{margin: 0}}>Memory Match</h2>
+                        <div style={{fontWeight: 'bold', fontSize: '1.2rem'}}>Moves: {moves}</div>
+                    </div>
+
+                    {isWin ? (
+                        <div className="card" style={{marginTop: '50px'}}>
+                            <div className="emoji-huge">🏆</div>
+                            <h2 className="title-main">You Win!</h2>
+                            <p className="text-en">Total moves: {moves}</p>
+                            <button className="btn btn-primary" onClick={onBack}>Go Back to Games</button>
+                        </div>
+                    ) : (
+                        <div className="memory-grid">
+                            {cards.map((card, idx) => {
+                                const isFlipped = flippedIndices.includes(idx) || matchedIds.includes(card.id);
+                                const isMatched = matchedIds.includes(card.id);
+                                return (
+                                    <div key={idx} className={`memory-card ${isFlipped ? 'flipped' : ''} ${isMatched ? 'matched' : ''}`} onClick={() => handleCardClick(idx)}>
+                                        <div className="memory-card-inner">
+                                            <div className="memory-card-front">?</div>
+                                            <div className="memory-card-back">
+                                                {card.type === 'image' ? <span className="emoji-med">{card.content}</span> : card.content}
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        /* GAME 2: Word Scramble */
+        const GameScramble = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const [vocabList] = useState(() => shuffleArray([...unit.vocab]));
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [scrambledLetters, setScrambledLetters] = useState([]);
+            const [selectedIndices, setSelectedIndices] = useState([]);
+            const [isCorrect, setIsCorrect] = useState(false);
+            const [shake, setShake] = useState(false);
+
+            const currentVocab = vocabList[currentIndex];
+
+            useEffect(() => {
+                if (currentVocab) {
+                    const letters = currentVocab.word.split('');
+                    let scrambled = shuffleArray([...letters]);
+                    while(scrambled.join('') === currentVocab.word && letters.length > 1) {
+                        scrambled = shuffleArray([...letters]);
+                    }
+                    setScrambledLetters(scrambled);
+                    setSelectedIndices([]);
+                    setIsCorrect(false);
+                }
+            }, [currentIndex, currentVocab]);
+
+            if (!currentVocab) return <div>Loading...</div>;
+
+            const handleLetterClick = (idx) => {
+                if (!selectedIndices.includes(idx)) {
+                    setSelectedIndices([...selectedIndices, idx]);
+                }
+            };
+
+            const handleSlotClick = (slotIndex) => {
+                const newSelected = [...selectedIndices];
+                newSelected.splice(slotIndex, 1);
+                setSelectedIndices(newSelected);
+            };
+
+            const checkWord = () => {
+                const builtWord = selectedIndices.map(idx => scrambledLetters[idx]).join('');
+                if (builtWord === currentVocab.word) {
+                    setIsCorrect(true);
+                    speakText(currentVocab.word);
+                } else {
+                    setShake(true);
+                    setTimeout(() => setShake(false), 500);
+                }
+            };
+
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="text-en" style={{margin: 0}}>Word Scramble</h2>
+                        <div style={{fontWeight: 'bold'}}>{currentIndex + 1} / {vocabList.length}</div>
+                    </div>
+
+                    <div className="card" style={{maxWidth: '600px', margin: '0 auto'}}>
+                        <div className="emoji-huge">{currentVocab.image}</div>
+                        <p className="text-vi" style={{fontSize:'1.5rem'}}>{currentVocab.meaning}</p>
+                        
+                        <div className={`scramble-slots ${shake ? 'shake' : ''}`}>
+                            {currentVocab.word.split('').map((_, i) => (
+                                <div key={i} className="scramble-slot" onClick={() => handleSlotClick(i)}>
+                                    {selectedIndices[i] !== undefined ? scrambledLetters[selectedIndices[i]] : ''}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="scramble-letters">
+                            {scrambledLetters.map((letter, i) => (
+                                <div key={i} className={`scramble-letter ${selectedIndices.includes(i) ? 'used' : ''}`} onClick={() => handleLetterClick(i)}>
+                                    {letter}
+                                </div>
+                            ))}
+                        </div>
+
+                        <div style={{marginTop: '20px', minHeight: '50px'}}>
+                            {isCorrect ? (
+                                <div>
+                                    <h3 className="text-success" style={{color: 'var(--success)', marginBottom: '10px'}}>Tuyệt vời! 🎉</h3>
+                                    {currentIndex < vocabList.length - 1 ? 
+                                        <button className="btn btn-primary" onClick={() => setCurrentIndex(c => c + 1)}>Next Word ➡️</button> :
+                                        <button className="btn btn-success" onClick={onBack}>Hoàn Thành! 🏆</button>
+                                    }
+                                </div>
+                            ) : (
+                                <button className="btn btn-accent" onClick={checkWord} disabled={selectedIndices.length !== currentVocab.word.length}>Check 🔍</button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        /* GAME 3: Listen & Find */
+        const GameListenFind = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const [target, setTarget] = useState(null);
+            const [options, setOptions] = useState([]);
+            const [score, setScore] = useState(0);
+            const [round, setRound] = useState(1);
+            const [feedback, setFeedback] = useState(null);
+
+            const generateRound = () => {
+                const newTarget = unit.vocab[Math.floor(Math.random() * unit.vocab.length)];
+                let opts = [newTarget];
+                let shuffledSource = shuffleArray([...unit.vocab]);
+                for(let v of shuffledSource) {
+                    if(opts.length >= 4) break;
+                    if(v.word !== newTarget.word) opts.push(v);
+                }
+                setTarget(newTarget);
+                setOptions(shuffleArray(opts));
+                setFeedback(null);
+                setTimeout(() => speakText(newTarget.word), 500);
+            };
+
+            useEffect(() => { generateRound(); }, []);
+
+            if (!target) return <div>Loading...</div>;
+
+            const handlePick = (word) => {
+                if (feedback) return;
+                if (word === target.word) {
+                    setFeedback('correct');
+                    setScore(s => s + 1);
+                    speakText("Correct!");
+                    setTimeout(() => {
+                        if(round < 10) { setRound(r => r + 1); generateRound(); }
+                        else setFeedback('win');
+                    }, 1500);
+                } else {
+                    setFeedback('wrong');
+                    speakText("Try again");
+                    setTimeout(() => setFeedback(null), 1000);
+                }
+            };
+
+            if (feedback === 'win') {
+                return (
+                    <div className="container text-center" style={{paddingTop: '50px'}}>
+                        <h2 className="title-main">You Win! 🏆</h2>
+                        <p className="text-en">Score: 10/10</p>
+                        <button className="btn btn-primary" onClick={onBack}>Back to Games</button>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="text-en" style={{margin: 0}}>Listen & Find</h2>
+                        <div style={{fontWeight: 'bold'}}>Score: {score}/10</div>
+                    </div>
+
+                    <div className="card" style={{maxWidth: '600px', margin: '0 auto'}}>
+                        <button className="btn btn-massive" style={{borderRadius: '50%', width: '100px', height: '100px', display: 'flex', alignItems:'center', justifyContent:'center'}} onClick={() => speakText(target.word)}>
+                            🔊
+                        </button>
+                        <h3 className="text-vi" style={{marginTop: '20px'}}>Nghe và chọn hình đúng</h3>
+
+                        <div className="grid-cards" style={{marginTop: '30px', gridTemplateColumns: '1fr 1fr'}}>
+                            {options.map((opt, i) => (
+                                <div key={i} className="card" style={{cursor: 'pointer', border: '2px solid var(--soft-blue)'}} onClick={() => handlePick(opt.word)}>
+                                    <div className="emoji-huge">{opt.image}</div>
+                                </div>
+                            ))}
+                        </div>
+                        {feedback === 'wrong' && <div className="text-error" style={{color: 'var(--error)', marginTop: '20px', fontSize:'1.5rem', fontWeight:'bold'}}>Try Again! ❌</div>}
+                        {feedback === 'correct' && <div className="text-success" style={{color: 'var(--success)', marginTop: '20px', fontSize:'1.5rem', fontWeight:'bold'}}>Correct! 🎉</div>}
+                    </div>
+                </div>
+            );
+        };
+
+        /* GAME 4: Sentence Builder */
+        const GameSentence = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const validSentences = unit.sentences.filter(s => s.text.split(' ').length > 2);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [words, setWords] = useState([]);
+            const [builtWords, setBuiltWords] = useState([]);
+            const [isCorrect, setIsCorrect] = useState(false);
+            const [errorFeedback, setErrorFeedback] = useState(null);
+
+            const currentSentence = validSentences[currentIndex];
+
+            useEffect(() => {
+                if (currentSentence) {
+                    const cleanWords = currentSentence.text.replace(/[.?]/g, '').split(' ');
+                    setWords(shuffleArray([...cleanWords]));
+                    setBuiltWords([]);
+                    setIsCorrect(false);
+                    setErrorFeedback(null);
+                }
+            }, [currentIndex, currentSentence]);
+
+            if (validSentences.length === 0) return <div className="container text-center">Không đủ dữ liệu câu. <button className="btn" onClick={onBack}>Back</button></div>;
+            if (!currentSentence) return <div>Loading...</div>;
+
+            const targetWords = currentSentence.text.replace(/[.?]/g, '').split(' ');
+
+            const handleWordClick = (word, fromBank) => {
+                if (fromBank) {
+                    const newWords = [...words];
+                    newWords.splice(newWords.indexOf(word), 1);
+                    setWords(newWords);
+                    setBuiltWords([...builtWords, word]);
+                } else {
+                    const newBuilt = [...builtWords];
+                    newBuilt.splice(newBuilt.indexOf(word), 1);
+                    setBuiltWords(newBuilt);
+                    setWords([...words, word]);
+                }
+                setErrorFeedback(null);
+            };
+
+            const checkSentence = () => {
+                if (builtWords.join(' ') === targetWords.join(' ')) {
+                    setIsCorrect(true);
+                    setErrorFeedback(null);
+                    speakText(currentSentence.text);
+                } else {
+                    setErrorFeedback("Chưa đúng rồi, hãy thử sắp xếp lại nhé! ❌");
+                    setTimeout(() => setErrorFeedback(null), 2000);
+                }
+            };
+
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="text-en" style={{margin: 0}}>Sentence Builder</h2>
+                        <div style={{fontWeight: 'bold'}}>{currentIndex + 1} / {validSentences.length}</div>
+                    </div>
+
+                    <div className="card" style={{maxWidth: '800px', margin: '0 auto'}}>
+                        <div className="emoji-huge">{currentSentence.image}</div>
+                        <p className="text-vi" style={{fontSize:'1.5rem'}}>{currentSentence.meaning}</p>
+                        
+                        <div className="sentence-builder-zone">
+                            {builtWords.map((w, i) => (
+                                <div key={`built_${i}`} className="word-block" onClick={() => handleWordClick(w, false)}>{w}</div>
+                            ))}
+                        </div>
+
+                        <div className="sentence-builder-zone" style={{background: 'transparent', border: 'none'}}>
+                            {words.map((w, i) => (
+                                <div key={`bank_${i}`} className="word-block" style={{background: 'var(--soft-yellow)', borderColor: 'var(--dark-yellow)', color: 'var(--dark-yellow)'}} onClick={() => handleWordClick(w, true)}>{w}</div>
+                            ))}
+                        </div>
+
+                        {errorFeedback && <div className="text-error" style={{color: 'var(--error)', marginTop: '10px', fontSize: '1.2rem', fontWeight: 'bold'}}>{errorFeedback}</div>}
+
+                        <div style={{marginTop: '20px', minHeight: '50px'}}>
+                            {isCorrect ? (
+                                <div>
+                                    <h3 className="text-success" style={{color: 'var(--success)', marginBottom: '10px'}}>Chính xác! 🎉</h3>
+                                    <p className="text-en" style={{color: 'var(--dark-blue)', marginBottom: '15px'}}>{currentSentence.text}</p>
+                                    {currentIndex < validSentences.length - 1 ? 
+                                        <button className="btn btn-primary" onClick={() => setCurrentIndex(c => c + 1)}>Next Sentence ➡️</button> :
+                                        <button className="btn btn-success" onClick={onBack}>Hoàn Thành! 🏆</button>
+                                    }
+                                </div>
+                            ) : (
+                                <button className="btn btn-accent" onClick={checkSentence} disabled={words.length > 0}>Check 🔍</button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        /* GAME 5: Missing Letter */
+        const GameMissingLetter = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const [vocabList] = useState(() => shuffleArray([...unit.vocab]));
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [missingIndex, setMissingIndex] = useState(0);
+            const [options, setOptions] = useState([]);
+            const [feedback, setFeedback] = useState(null);
+
+            const currentVocab = vocabList[currentIndex];
+
+            useEffect(() => {
+                if (currentVocab) {
+                    const word = currentVocab.word;
+                    let mIdx = Math.floor(Math.random() * word.length);
+                    while(word[mIdx] === ' ' || word[mIdx] === '-') {
+                        mIdx = Math.floor(Math.random() * word.length);
+                    }
+                    setMissingIndex(mIdx);
+                    
+                    const correctLetter = word[mIdx];
+                    const alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
+                    let opts = [correctLetter];
+                    while(opts.length < 3) {
+                        const randomLetter = alphabet[Math.floor(Math.random() * alphabet.length)];
+                        if (!opts.includes(randomLetter)) opts.push(randomLetter);
+                    }
+                    setOptions(shuffleArray(opts));
+                    setFeedback(null);
+                }
+            }, [currentIndex, currentVocab]);
+
+            if (!currentVocab) return <div>Loading...</div>;
+
+            const wordDisplay = currentVocab.word.split('').map((char, i) => i === missingIndex ? '_' : char).join('');
+
+            const handlePick = (letter) => {
+                if (feedback) return;
+                if (letter === currentVocab.word[missingIndex]) {
+                    setFeedback('correct');
+                    speakText(currentVocab.word);
+                } else {
+                    setFeedback('wrong');
+                    setTimeout(() => setFeedback(null), 1000);
+                }
+            };
+
+            return (
+                <div className="container text-center">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back</button>
+                        <h2 className="text-en" style={{margin: 0}}>Missing Letter</h2>
+                        <div style={{fontWeight: 'bold'}}>{currentIndex + 1} / {vocabList.length}</div>
+                    </div>
+
+                    <div className="card" style={{maxWidth: '600px', margin: '0 auto'}}>
+                        <div className="emoji-huge">{currentVocab.image}</div>
+                        <div className="text-en" style={{fontSize: '4rem', letterSpacing: '10px', margin: '20px 0'}}>
+                            {feedback === 'correct' ? currentVocab.word : wordDisplay}
+                        </div>
+                        
+                        <div style={{display: 'flex', gap: '20px', justifyContent: 'center', marginTop: '20px'}}>
+                            {options.map((opt, i) => (
+                                <button key={i} className="btn" style={{fontSize: '2rem', width: '80px', height: '80px', borderRadius: '20px', background: 'var(--soft-blue)', color: 'var(--dark-blue)', border: '3px solid var(--dark-blue)'}} onClick={() => handlePick(opt)}>
+                                    {opt}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div style={{marginTop: '30px', minHeight: '60px'}}>
+                            {feedback === 'wrong' && <div className="text-error" style={{color: 'var(--error)', fontSize:'1.5rem', fontWeight:'bold'}}>Thử lại nào! ❌</div>}
+                            {feedback === 'correct' && (
+                                <div>
+                                    <h3 className="text-success" style={{color: 'var(--success)', marginBottom: '10px', fontSize:'1.5rem'}}>Chính xác! 🎉</h3>
+                                    {currentIndex < vocabList.length - 1 ? 
+                                        <button className="btn btn-primary" onClick={() => setCurrentIndex(c => c + 1)}>Next Word ➡️</button> :
+                                        <button className="btn btn-success" onClick={onBack}>Hoàn Thành! 🏆</button>
+                                    }
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const UnitReviewPage = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            return (
+                <div className="container">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary" onClick={onBack}>⬅️ Back to Dashboard</button>
+                        <h2 className="title-main" style={{fontSize: '2rem', margin: 0}}>Review: {unit.title}</h2>
+                        <div style={{width:'100px'}}></div>
+                    </div>
+                    <div className="text-center"><h3 className="section-title">Vocabulary 📄</h3></div>
+                    <div className="grid-cards">
+                        {unit.vocab.map((v, idx) => (
+                            <div key={idx} className="card">
+                                <div className="emoji-huge">{v.image}</div><div className="text-en">{v.word}</div>
+                                <div className="text-vi">{v.meaning}</div><AudioControls textToRead={v.word} />
+                            </div>
+                        ))}
+                    </div>
+                    <div className="text-center"><h3 className="section-title">Sentences 🗣️</h3></div>
+                    <div className="grid-cards" style={{gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))'}}>
+                        {unit.sentences.map((s, idx) => (
+                            <div key={idx} className="card">
+                                <div className="emoji-large">{s.image}</div><div className="text-en" style={{fontSize: '1.5rem'}}>{s.text}</div>
+                                <div className="text-vi">{s.meaning}</div><AudioControls textToRead={s.text} />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        };
+
+        const generateQuestions = (unit) => {
+            let questions = []; const v = unit.vocab; const s = unit.sentences;
+            const getRandomChoices = (correctArr, sourceArr, key, count = 4) => {
+                let choices = [...correctArr]; let shuffled = shuffleArray([...sourceArr]);
+                for (let item of shuffled) { if (choices.length >= count) break; if (!choices.find(c => c[key] === item[key])) choices.push(item); }
+                return shuffleArray(choices);
+            };
+            for (let i = 0; i < 8; i++) {
+                const target = v[i % v.length]; const choices = getRandomChoices([target], v, 'word');
+                questions.push({ id: `q_${i}`, level: 'Recognize', type: 'mcq', prompt: "Choose the correct word:", image: target.image, options: choices.map(c => c.word), correctAnswer: target.word, audioText: target.word });
+            }
+            for (let i = 8; i < 15; i++) {
+                if (i % 2 === 0) {
+                    const target = v[i % v.length]; const choices = getRandomChoices([target], v, 'word');
+                    questions.push({ id: `q_${i}`, level: 'Understand', type: 'mcq', prompt: `What is "${target.meaning}" in English?`, options: choices.map(c => c.word), correctAnswer: target.word });
+                } else {
+                    const target = v[i % v.length];
+                    questions.push({ id: `q_${i}`, level: 'Understand', type: 'fill', prompt: "Type the word for:", image: target.image, correctAnswer: target.word });
+                }
+            }
+            for (let i = 15; i < 20; i++) {
+                if (i < 18 && s.length > 0) {
+                    const target = s[i % s.length]; const choices = getRandomChoices([target], s, 'text');
+                    while(choices.length < 3 && v.length > 0) choices.push({text: `I like ${v[Math.floor(Math.random()*v.length)].word}.`});
+                    questions.push({ id: `q_${i}`, level: 'Apply', type: 'mcq', prompt: `Match the sentence: "${target.meaning}"`, image: target.image, options: choices.map(c => c.text), correctAnswer: target.text });
+                } else {
+                    const target = (i % 2 === 0 && s.length > 0) ? s[0] : v[0];
+                    questions.push({ id: `q_${i}`, level: 'Apply', type: 'speak', prompt: "Say this aloud:", image: target.image, textToSpeak: target.text || target.word, correctAnswer: "spoken" });
+                }
+            }
+            return questions;
+        };
+
+        const QuizPage = ({ unitId, onBack }) => {
+            const unit = unitsData.find(u => u.id === unitId);
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [score, setScore] = useState(0);
+            const [isFinished, setIsFinished] = useState(false);
+            const [selectedAnswer, setSelectedAnswer] = useState('');
+            const [feedback, setFeedback] = useState(null);
+            const [inputValue, setInputValue] = useState('');
+
+            useEffect(() => { setQuestions(generateQuestions(unit)); }, [unitId]);
+            if (questions.length === 0) return <div>Loading...</div>;
+
+            const q = questions[currentIndex];
+            const progress = ((currentIndex) / questions.length) * 100;
+
+            const handleCheck = () => {
+                let isCorrect = false; let checkFeedback = '';
+                if (q.type === 'mcq') {
+                    isCorrect = selectedAnswer === q.correctAnswer;
+                    checkFeedback = isCorrect ? "Correct! 🎉" : `Oops! Correct answer is: ${q.correctAnswer}`;
+                } else if (q.type === 'fill') {
+                    isCorrect = inputValue.toLowerCase().trim() === q.correctAnswer.toLowerCase();
+                    checkFeedback = isCorrect ? "Correct! 🎉" : `Oops! Correct answer is: ${q.correctAnswer}`;
+                } else if (q.type === 'speak') {
+                    if (!inputValue) { setFeedback({ isCorrect: false, text: "Bạn chưa ghi âm! 🎙️" }); return; }
+                    const cleanExpected = q.textToSpeak.toLowerCase().replace(/[^\w\s]/gi, '');
+                    const cleanActual = inputValue.toLowerCase().replace(/[^\w\s]/gi, '');
+                    if (cleanExpected === cleanActual) { isCorrect = true; checkFeedback = "Chính xác! 🏆✨"; } 
+                    else { isCorrect = false; checkFeedback = `Gần đúng rồi! Máy nghe thành: "${inputValue}". 🎧`; }
+                }
+                setFeedback({ isCorrect, text: checkFeedback });
+                if (isCorrect) setScore(score + 1);
+            };
+
+            const handleNext = () => {
+                setFeedback(null); setSelectedAnswer(''); setInputValue('');
+                if (currentIndex < questions.length - 1) setCurrentIndex(currentIndex + 1);
+                else setIsFinished(true);
+            };
+
+            if (isFinished) {
+                const stars = score > 15 ? 3 : score > 10 ? 2 : 1;
+                let message = score === 20 ? "Perfect! Excellent! 🏆✨" : (score >= 15 ? "Great Job! ⭐⭐" : "Keep Practicing! 💪");
+                return (
+                    <div className="container text-center" style={{paddingTop: '50px'}}>
+                        <h2 className="title-main">Quiz Finished!</h2>
+                        <div className="emoji-huge" style={{fontSize: '6rem'}}>{stars === 3 ? '🏆' : stars === 2 ? '⭐' : '🎯'}</div>
+                        <h3 className="subtitle" style={{fontSize: '2.5rem'}}>{message}</h3>
+                        <p className="text-en">Your Score: {score} / 20</p>
+                        <button className="btn btn-secondary" style={{marginTop:'30px'}} onClick={onBack}>🏠 Back to Dashboard</button>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    <div className="top-nav">
+                        <button className="btn btn-secondary btn-icon-small" onClick={onBack}>⬅️ Back</button>
+                        <div style={{fontWeight: 'bold', color: 'var(--text-main)'}}>Level: <span style={{color: 'var(--dark-pink)'}}>{q.level}</span></div>
+                        <div style={{fontWeight: 'bold'}}>Question {currentIndex + 1}/20</div>
+                    </div>
+                    <div className="progress-bar-container"><div className="progress-bar" style={{width: `${progress}%`}}></div></div>
+                    <div className="card" style={{maxWidth: '800px', margin: '0 auto', padding: '40px 20px'}}>
+                        <h3 className="text-vi" style={{fontSize: '1.5rem', color: 'var(--dark-yellow)'}}>{q.prompt}</h3>
+                        {q.image && <div className="emoji-huge">{q.image}</div>}
+                        {q.type === 'speak' && <div className="text-en" style={{fontSize: '2.5rem', margin: '20px 0'}}>{q.textToSpeak}</div>}
+                        {q.type === 'mcq' && (
+                            <div className="grid-cards" style={{marginTop: '20px', gridTemplateColumns:'1fr 1fr'}}>
+                                {q.options.map((opt, idx) => (
+                                    <button key={idx} className={`btn ${selectedAnswer === opt ? 'btn-primary' : 'btn-outline'}`} onClick={() => !feedback && setSelectedAnswer(opt)} disabled={!!feedback}>{opt}</button>
+                                ))}
+                            </div>
+                        )}
+                        {q.type === 'fill' && <input type="text" className="btn btn-outline" style={{width:'100%', maxWidth:'300px', fontSize:'1.5rem', textAlign:'center', marginTop:'20px', cursor:'text'}} placeholder="Type here..." value={inputValue} onChange={(e) => setInputValue(e.target.value)} disabled={!!feedback} />}
+                        {q.type === 'speak' && <div style={{marginTop: '20px'}}><AudioControls key={`audio_${q.id}`} textToRead={q.textToSpeak} hideCheck={true} onTranscript={setInputValue} /><p className="text-vi" style={{marginTop:'10px'}}>Hãy bấm Record để đọc to nhé!</p></div>}
+                        <div style={{marginTop: '30px', minHeight: '60px'}}>
+                            {!feedback ? (
+                                <button className="btn btn-primary" style={{fontSize: '1.3rem', padding: '15px 40px'}} onClick={handleCheck} disabled={(q.type === 'mcq' && !selectedAnswer) || (q.type === 'fill' && !inputValue)}>✅ Check Answer</button>
+                            ) : (
+                                <div>
+                                    <div className={`text-en ${feedback.isCorrect ? 'text-success' : 'text-error'}`} style={{color: feedback.isCorrect ? 'var(--success)' : 'var(--error)', marginBottom: '15px'}}>{feedback.text}</div>
+                                    <button className="btn btn-accent" onClick={handleNext} style={{fontSize: '1.2rem'}}>Next Question ➡️</button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // ==========================================
+        // 6. MAIN APP COMPONENT
+        // ==========================================
+        const App = () => {
+            const [currentView, setCurrentView] = useState('home');
+            const [activeUnitId, setActiveUnitId] = useState(null);
+
+            const navigateTo = (view, unitId = activeUnitId) => {
+                setActiveUnitId(unitId);
+                setCurrentView(view);
+                window.scrollTo(0, 0);
+            };
+
+            const backToDashboard = () => navigateTo('dashboard');
+            const backToGamesMenu = () => navigateTo('games_menu');
+
+            return (
+                <div>
+                    {currentView === 'home' && <HomePage onSelectUnit={navigateTo} />}
+                    {currentView === 'dashboard' && <UnitDashboard unitId={activeUnitId} onBack={() => navigateTo('home')} onNavigate={(view) => navigateTo(view)} />}
+                    {currentView === 'review' && <UnitReviewPage unitId={activeUnitId} onBack={backToDashboard} />}
+                    {currentView === 'quiz' && <QuizPage unitId={activeUnitId} onBack={backToDashboard} />}
+                    {currentView === 'sightwords' && <SightWordsPage unitId={activeUnitId} onBack={backToDashboard} />}
+                    {currentView === 'mindmap' && <MindmapPage unitId={activeUnitId} onBack={backToDashboard} />}
+                    {currentView === 'games_menu' && <GamesMenuPage unitId={activeUnitId} onBack={backToDashboard} onSelectGame={(game) => navigateTo(game)} />}
+                    {currentView === 'game_memory' && <GameMemory unitId={activeUnitId} onBack={backToGamesMenu} />}
+                    {currentView === 'game_scramble' && <GameScramble unitId={activeUnitId} onBack={backToGamesMenu} />}
+                    {currentView === 'game_listen' && <GameListenFind unitId={activeUnitId} onBack={backToGamesMenu} />}
+                    {currentView === 'game_sentence' && <GameSentence unitId={activeUnitId} onBack={backToGamesMenu} />}
+                    {currentView === 'game_missing' && <GameMissingLetter unitId={activeUnitId} onBack={backToGamesMenu} />}
+                </div>
+            );
+        };
+
+        // Render App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
